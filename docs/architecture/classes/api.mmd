@@ -1,0 +1,16 @@
+classDiagram
+direction LR
+
+class C_src_api_main_ChatRequest["ChatRequest"]
+class C_src_api_main_ChatResponse["ChatResponse"]
+class C_src_api_main_RetrievalRequest["RetrievalRequest"]
+class C_src_api_main_RetrievalResponse["RetrievalResponse"]
+class F_src_api_main_chat["chat()"] {
+    <<function>>
+}
+class F_src_api_main_debug_retrieve["debug_retrieve()"] {
+    <<function>>
+}
+
+F_src_api_main_chat ..> C_src_api_main_ChatResponse : creates instance
+F_src_api_main_debug_retrieve ..> C_src_api_main_RetrievalResponse : creates instance

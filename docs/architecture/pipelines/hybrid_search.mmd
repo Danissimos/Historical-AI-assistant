@@ -1,0 +1,12 @@
+flowchart TD
+    %% Hybrid Search Pipeline
+    question["User Question"]
+    bm25["BM25 Retriever"]
+    vector["Vector Retriever"]
+    fusion["Reciprocal Rank Fusion"]
+    result["Top-K Chunks"]
+    question --> bm25
+    question --> vector
+    bm25 --> fusion
+    vector --> fusion
+    fusion --> result

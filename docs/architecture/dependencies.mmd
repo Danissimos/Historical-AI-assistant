@@ -1,0 +1,76 @@
+flowchart LR
+M_src["src"]
+M_src_EDA_eda_knowledge_base["src.EDA.eda_knowledge_base"]
+M_src_api_main["src.api.main"]
+M_src_data_processing_wikipedia_wiki_article_processing["src.data_processing.wikipedia.wiki_article_processing"]
+M_src_data_processing_wikipedia_wiki_articles_saving["src.data_processing.wikipedia.wiki_articles_saving"]
+M_src_data_processing_wikipedia_wiki_links_parser["src.data_processing.wikipedia.wiki_links_parser"]
+M_src_data_processing_wikipedia_wiki_links_processing["src.data_processing.wikipedia.wiki_links_processing"]
+M_src_embeddings["src.embeddings"]
+M_src_embeddings_embedder["src.embeddings.embedder"]
+M_src_embeddings_repository["src.embeddings.repository"]
+M_src_graph["src.graph"]
+M_src_graph_age_repository["src.graph.age_repository"]
+M_src_graph_graph_builder["src.graph.graph_builder"]
+M_src_graph_init_db["src.graph.init_db"]
+M_src_graph_models["src.graph.models"]
+M_src_graph_queries["src.graph.queries"]
+M_src_langchain_llm_tst["src.langchain.llm_tst"]
+M_src_langchain_rag_chain["src.langchain.rag_chain"]
+M_src_langchain_rag_service["src.langchain.rag_service"]
+M_src_pipelines_embeddings_pipeline["src.pipelines.embeddings_pipeline"]
+M_src_pipelines_hybrid_search_pipeline["src.pipelines.hybrid_search_pipeline"]
+M_src_pipelines_load_embeddings_from_file["src.pipelines.load_embeddings_from_file"]
+M_src_pipelines_wiki_links_extraction_pipeline["src.pipelines.wiki_links_extraction_pipeline"]
+M_src_pipelines_wiki_links_processing_pipeline["src.pipelines.wiki_links_processing_pipeline"]
+M_src_repositories_chunks_repository["src.repositories.chunks_repository"]
+M_src_retrieval["src.retrieval"]
+M_src_retrieval_dense_retriever["src.retrieval.dense_retriever"]
+M_src_retrieval_hybrid_search["src.retrieval.hybrid_search"]
+M_src_retrieval_hybrid_search_retrieval["src.retrieval.hybrid_search_retrieval"]
+M_src_retrieval_sparse_retriever["src.retrieval.sparse_retriever"]
+M_src_utils_db["src.utils.db"]
+M_src_utils_get_dump["src.utils.get_dump"]
+M_src_utils_prompt_loader["src.utils.prompt_loader"]
+M_src_utils_repo_analysis_analyzer["src.utils.repo_analysis.analyzer"]
+M_src_utils_repo_analysis_class_diagram["src.utils.repo_analysis.class_diagram"]
+M_src_utils_repo_analysis_dependency_diagram["src.utils.repo_analysis.dependency_diagram"]
+M_src_utils_repo_analysis_generate_docs["src.utils.repo_analysis.generate_docs"]
+M_src_utils_repo_analysis_pipeline_diagram["src.utils.repo_analysis.pipeline_diagram"]
+M_src_utils_repo_analysis_renderer["src.utils.repo_analysis.renderer"]
+M_src_api_main --> M_src_langchain_rag_service
+M_src_data_processing_wikipedia_wiki_article_processing --> M_src_data_processing_wikipedia_wiki_links_processing
+M_src_data_processing_wikipedia_wiki_articles_saving --> M_src_data_processing_wikipedia_wiki_article_processing
+M_src_embeddings_repository --> M_src_utils_db
+M_src_graph --> M_src
+M_src_graph_age_repository --> M_src_graph_models
+M_src_graph_age_repository --> M_src_graph_queries
+M_src_graph_graph_builder --> M_src_graph_models
+M_src_graph_init_db --> M_src_utils_db
+M_src_graph_queries --> M_src_graph_models
+M_src_langchain_llm_tst --> M_src_pipelines_hybrid_search_pipeline
+M_src_langchain_rag_chain --> M_src_pipelines_hybrid_search_pipeline
+M_src_langchain_rag_chain --> M_src_utils_prompt_loader
+M_src_langchain_rag_service --> M_src_langchain_rag_chain
+M_src_pipelines_embeddings_pipeline --> M_src_embeddings_embedder
+M_src_pipelines_embeddings_pipeline --> M_src_embeddings_repository
+M_src_pipelines_embeddings_pipeline --> M_src_repositories_chunks_repository
+M_src_pipelines_hybrid_search_pipeline --> M_src_retrieval_dense_retriever
+M_src_pipelines_hybrid_search_pipeline --> M_src_retrieval_hybrid_search
+M_src_pipelines_hybrid_search_pipeline --> M_src_retrieval_hybrid_search_retrieval
+M_src_pipelines_hybrid_search_pipeline --> M_src_retrieval_sparse_retriever
+M_src_pipelines_hybrid_search_pipeline --> M_src_utils_db
+M_src_pipelines_wiki_links_extraction_pipeline --> M_src_data_processing_wikipedia_wiki_links_parser
+M_src_pipelines_wiki_links_processing_pipeline --> M_src_data_processing_wikipedia_wiki_article_processing
+M_src_pipelines_wiki_links_processing_pipeline --> M_src_data_processing_wikipedia_wiki_articles_saving
+M_src_pipelines_wiki_links_processing_pipeline --> M_src_data_processing_wikipedia_wiki_links_processing
+M_src_pipelines_wiki_links_processing_pipeline --> M_src_graph_age_repository
+M_src_pipelines_wiki_links_processing_pipeline --> M_src_graph_graph_builder
+M_src_pipelines_wiki_links_processing_pipeline --> M_src_utils_db
+M_src_repositories_chunks_repository --> M_src_utils_db
+M_src_retrieval_hybrid_search --> M_src_retrieval_dense_retriever
+M_src_retrieval_hybrid_search --> M_src_retrieval_sparse_retriever
+M_src_retrieval_hybrid_search_retrieval --> M_src_retrieval_hybrid_search
+M_src_utils_get_dump --> M_src_utils_db
+M_src_utils_repo_analysis_class_diagram --> M_src_utils_repo_analysis_analyzer
+M_src_utils_repo_analysis_dependency_diagram --> M_src_utils_repo_analysis_analyzer

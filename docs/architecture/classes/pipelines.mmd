@@ -1,0 +1,24 @@
+classDiagram
+direction LR
+
+class C_src_pipelines_embeddings_pipeline_EmbeddingsPipeline["EmbeddingsPipeline"]
+    C_src_pipelines_embeddings_pipeline_EmbeddingsPipeline : +__init__()
+    C_src_pipelines_embeddings_pipeline_EmbeddingsPipeline : +run()
+class C_src_pipelines_hybrid_search_pipeline_HybridSearchRetriever["HybridSearchRetriever"]
+    C_src_pipelines_hybrid_search_pipeline_HybridSearchRetriever : +__init__()
+    C_src_pipelines_hybrid_search_pipeline_HybridSearchRetriever : +retrieve()
+class F_src_pipelines_load_embeddings_from_file_get_engine["get_engine()"] {
+    <<function>>
+}
+class F_src_pipelines_load_embeddings_from_file_main["main()"] {
+    <<function>>
+}
+class F_src_pipelines_wiki_links_processing_pipeline_parse_with_retry["parse_with_retry()"] {
+    <<function>>
+}
+class F_src_pipelines_wiki_links_processing_pipeline_process_url["process_url()"] {
+    <<function>>
+}
+
+F_src_pipelines_load_embeddings_from_file_main ..> F_src_pipelines_load_embeddings_from_file_get_engine : calls
+F_src_pipelines_wiki_links_processing_pipeline_process_url ..> F_src_pipelines_wiki_links_processing_pipeline_parse_with_retry : calls

@@ -1,0 +1,27 @@
+classDiagram
+direction LR
+
+class C_src_retrieval_dense_retriever_RetrievalResult["RetrievalResult"]
+class C_src_retrieval_dense_retriever_VectorRetriever["VectorRetriever"]
+    C_src_retrieval_dense_retriever_VectorRetriever : +__init__()
+    C_src_retrieval_dense_retriever_VectorRetriever : +retrieve()
+class C_src_retrieval_hybrid_search_HybridResult["HybridResult"]
+class C_src_retrieval_hybrid_search_HybridRetriever["HybridRetriever"]
+    C_src_retrieval_hybrid_search_HybridRetriever : +__init__()
+    C_src_retrieval_hybrid_search_HybridRetriever : +retrieve()
+    C_src_retrieval_hybrid_search_HybridRetriever : +_rrf_score()
+class C_src_retrieval_hybrid_search_retrieval_RetrievalPipeline["RetrievalPipeline"]
+    C_src_retrieval_hybrid_search_retrieval_RetrievalPipeline : +__init__()
+    C_src_retrieval_hybrid_search_retrieval_RetrievalPipeline : +retrieve()
+class C_src_retrieval_hybrid_search_retrieval_RetrievedChunk["RetrievedChunk"]
+class C_src_retrieval_sparse_retriever_BM25Retriever["BM25Retriever"]
+    C_src_retrieval_sparse_retriever_BM25Retriever : +__init__()
+    C_src_retrieval_sparse_retriever_BM25Retriever : +fit()
+    C_src_retrieval_sparse_retriever_BM25Retriever : +retrieve()
+    C_src_retrieval_sparse_retriever_BM25Retriever : +_tokenize()
+class C_src_retrieval_sparse_retriever_RetrievalResult["RetrievalResult"]
+
+C_src_retrieval_dense_retriever_VectorRetriever ..> C_src_retrieval_dense_retriever_RetrievalResult : creates instance
+C_src_retrieval_hybrid_search_HybridRetriever ..> C_src_retrieval_hybrid_search_HybridResult : creates instance
+C_src_retrieval_hybrid_search_retrieval_RetrievalPipeline ..> C_src_retrieval_hybrid_search_retrieval_RetrievedChunk : creates instance
+C_src_retrieval_sparse_retriever_BM25Retriever ..> C_src_retrieval_sparse_retriever_RetrievalResult : creates instance

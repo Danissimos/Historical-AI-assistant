@@ -1,0 +1,12 @@
+classDiagram
+direction LR
+
+class C_src_langchain_rag_chain_RAGChain["RAGChain"]
+    C_src_langchain_rag_chain_RAGChain : +__init__()
+    C_src_langchain_rag_chain_RAGChain : +invoke()
+class C_src_langchain_rag_service_RAGService["RAGService"]
+    C_src_langchain_rag_service_RAGService : +__init__()
+    C_src_langchain_rag_service_RAGService : +ask()
+    C_src_langchain_rag_service_RAGService : +retrieve_context()
+
+C_src_langchain_rag_service_RAGService ..> C_src_langchain_rag_chain_RAGChain : creates instance, invoke()

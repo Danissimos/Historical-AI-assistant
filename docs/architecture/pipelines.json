@@ -1,0 +1,35 @@
+{
+  "hybrid_search": {
+    "title": "Hybrid Search Pipeline",
+    "nodes": [
+      ["question", "User Question"],
+      ["bm25", "BM25 Retriever"],
+      ["vector", "Vector Retriever"],
+      ["fusion", "Reciprocal Rank Fusion"],
+      ["result", "Top-K Chunks"]
+    ],
+    "edges": [
+      ["question", "bm25"],
+      ["question", "vector"],
+      ["bm25", "fusion"],
+      ["vector", "fusion"],
+      ["fusion", "result"]
+    ]
+  },
+  "rag_generation": {
+    "title": "RAG Generation Pipeline",
+    "nodes": [
+      ["user", "User Question"],
+      ["retrieval", "Hybrid Search"],
+      ["context", "Retrieved Context"],
+      ["llm", "Qwen3 LLM"],
+      ["answer", "Final Answer"]
+    ],
+    "edges": [
+      ["user", "retrieval"],
+      ["retrieval", "context"],
+      ["context", "llm"],
+      ["llm", "answer"]
+    ]
+  }
+}

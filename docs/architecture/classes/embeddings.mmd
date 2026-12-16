@@ -1,0 +1,12 @@
+classDiagram
+direction LR
+
+class C_src_embeddings_embedder_Embedder["Embedder"]
+    C_src_embeddings_embedder_Embedder : +__init__()
+    C_src_embeddings_embedder_Embedder : +embedding_dimension()
+    C_src_embeddings_embedder_Embedder : +embed()
+    C_src_embeddings_embedder_Embedder : +embed_batch()
+class C_src_embeddings_repository_EmbeddingsRepository["EmbeddingsRepository"]
+    C_src_embeddings_repository_EmbeddingsRepository : +__init__()
+    C_src_embeddings_repository_EmbeddingsRepository : +insert_embeddings()
+

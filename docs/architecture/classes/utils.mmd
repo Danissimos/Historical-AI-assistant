@@ -1,0 +1,120 @@
+classDiagram
+direction LR
+
+class C_src_utils_repo_analysis_analyzer_ClassInfo["ClassInfo"]
+class C_src_utils_repo_analysis_analyzer_ModuleInfo["ModuleInfo"]
+class C_src_utils_repo_analysis_analyzer_PythonAnalyzer["PythonAnalyzer"]
+    C_src_utils_repo_analysis_analyzer_PythonAnalyzer : +__init__()
+    C_src_utils_repo_analysis_analyzer_PythonAnalyzer : +resolve_imports()
+    C_src_utils_repo_analysis_analyzer_PythonAnalyzer : +analyze()
+class C_src_utils_repo_analysis_class_diagram_ClassRecord["ClassRecord"]
+    C_src_utils_repo_analysis_class_diagram_ClassRecord : +key()
+    C_src_utils_repo_analysis_class_diagram_ClassRecord : +subsystem()
+class C_src_utils_repo_analysis_class_diagram_FunctionRecord["FunctionRecord"]
+    C_src_utils_repo_analysis_class_diagram_FunctionRecord : +key()
+    C_src_utils_repo_analysis_class_diagram_FunctionRecord : +subsystem()
+class C_src_utils_repo_analysis_class_diagram_ImportInfo["ImportInfo"]
+class F_src_utils_db_get_engine["get_engine()"] {
+    <<function>>
+}
+class F_src_utils_db_register_pgvector["register_pgvector()"] {
+    <<function>>
+}
+class F_src_utils_prompt_loader_load_prompt["load_prompt()"] {
+    <<function>>
+}
+class F_src_utils_repo_analysis_class_diagram_annotation_name["annotation_name()"] {
+    <<function>>
+}
+class F_src_utils_repo_analysis_class_diagram_collect_imports["collect_imports()"] {
+    <<function>>
+}
+class F_src_utils_repo_analysis_class_diagram_collect_module_trees["collect_module_trees()"] {
+    <<function>>
+}
+class F_src_utils_repo_analysis_class_diagram_collect_records["collect_records()"] {
+    <<function>>
+}
+class F_src_utils_repo_analysis_class_diagram_collect_relationships["collect_relationships()"] {
+    <<function>>
+}
+class F_src_utils_repo_analysis_class_diagram_collect_scope_calls["collect_scope_calls()"] {
+    <<function>>
+}
+class F_src_utils_repo_analysis_class_diagram_collect_self_attributes["collect_self_attributes()"] {
+    <<function>>
+}
+class F_src_utils_repo_analysis_class_diagram_generate_class_diagrams["generate_class_diagrams()"] {
+    <<function>>
+}
+class F_src_utils_repo_analysis_class_diagram_generate_diagram["generate_diagram()"] {
+    <<function>>
+}
+class F_src_utils_repo_analysis_class_diagram_get_module_path["get_module_path()"] {
+    <<function>>
+}
+class F_src_utils_repo_analysis_class_diagram_get_project_root["get_project_root()"] {
+    <<function>>
+}
+class F_src_utils_repo_analysis_class_diagram_get_subsystem["get_subsystem()"] {
+    <<function>>
+}
+class F_src_utils_repo_analysis_class_diagram_make_id["make_id()"] {
+    <<function>>
+}
+class F_src_utils_repo_analysis_class_diagram_mermaid_label["mermaid_label()"] {
+    <<function>>
+}
+class F_src_utils_repo_analysis_class_diagram_resolve_dotted_symbol["resolve_dotted_symbol()"] {
+    <<function>>
+}
+class F_src_utils_repo_analysis_class_diagram_resolve_module_attribute["resolve_module_attribute()"] {
+    <<function>>
+}
+class F_src_utils_repo_analysis_class_diagram_resolve_relative_module["resolve_relative_module()"] {
+    <<function>>
+}
+class F_src_utils_repo_analysis_class_diagram_resolve_type_name["resolve_type_name()"] {
+    <<function>>
+}
+class F_src_utils_repo_analysis_dependency_diagram_generate_dependency_diagram["generate_dependency_diagram()"] {
+    <<function>>
+}
+class F_src_utils_repo_analysis_dependency_diagram_make_id["make_id()"] {
+    <<function>>
+}
+class F_src_utils_repo_analysis_renderer_find_mermaid_cli["find_mermaid_cli()"] {
+    <<function>>
+}
+class F_src_utils_repo_analysis_renderer_render_mermaid["render_mermaid()"] {
+    <<function>>
+}
+
+C_src_utils_repo_analysis_analyzer_PythonAnalyzer ..> C_src_utils_repo_analysis_analyzer_ClassInfo : creates instance
+C_src_utils_repo_analysis_analyzer_PythonAnalyzer ..> C_src_utils_repo_analysis_analyzer_ModuleInfo : creates instance
+C_src_utils_repo_analysis_class_diagram_ClassRecord ..> F_src_utils_repo_analysis_class_diagram_get_subsystem : calls
+C_src_utils_repo_analysis_class_diagram_FunctionRecord ..> F_src_utils_repo_analysis_class_diagram_get_subsystem : calls
+F_src_utils_repo_analysis_class_diagram_collect_imports ..> C_src_utils_repo_analysis_class_diagram_ImportInfo : creates instance
+F_src_utils_repo_analysis_class_diagram_collect_imports ..> F_src_utils_repo_analysis_class_diagram_resolve_relative_module : calls
+F_src_utils_repo_analysis_class_diagram_collect_module_trees ..> F_src_utils_repo_analysis_class_diagram_get_module_path : calls
+F_src_utils_repo_analysis_class_diagram_collect_records ..> C_src_utils_repo_analysis_class_diagram_ClassRecord : creates instance
+F_src_utils_repo_analysis_class_diagram_collect_records ..> C_src_utils_repo_analysis_class_diagram_FunctionRecord : creates instance
+F_src_utils_repo_analysis_class_diagram_collect_relationships ..> F_src_utils_repo_analysis_class_diagram_collect_scope_calls : calls
+F_src_utils_repo_analysis_class_diagram_collect_relationships ..> F_src_utils_repo_analysis_class_diagram_collect_self_attributes : calls
+F_src_utils_repo_analysis_class_diagram_collect_scope_calls ..> F_src_utils_repo_analysis_class_diagram_annotation_name : calls
+F_src_utils_repo_analysis_class_diagram_collect_scope_calls ..> F_src_utils_repo_analysis_class_diagram_resolve_dotted_symbol : calls
+F_src_utils_repo_analysis_class_diagram_collect_scope_calls ..> F_src_utils_repo_analysis_class_diagram_resolve_type_name : calls
+F_src_utils_repo_analysis_class_diagram_collect_self_attributes ..> F_src_utils_repo_analysis_class_diagram_annotation_name : calls
+F_src_utils_repo_analysis_class_diagram_collect_self_attributes ..> F_src_utils_repo_analysis_class_diagram_resolve_dotted_symbol : calls
+F_src_utils_repo_analysis_class_diagram_collect_self_attributes ..> F_src_utils_repo_analysis_class_diagram_resolve_type_name : calls
+F_src_utils_repo_analysis_class_diagram_generate_class_diagrams ..> F_src_utils_repo_analysis_class_diagram_collect_imports : calls
+F_src_utils_repo_analysis_class_diagram_generate_class_diagrams ..> F_src_utils_repo_analysis_class_diagram_collect_module_trees : calls
+F_src_utils_repo_analysis_class_diagram_generate_class_diagrams ..> F_src_utils_repo_analysis_class_diagram_collect_records : calls
+F_src_utils_repo_analysis_class_diagram_generate_class_diagrams ..> F_src_utils_repo_analysis_class_diagram_collect_relationships : calls
+F_src_utils_repo_analysis_class_diagram_generate_class_diagrams ..> F_src_utils_repo_analysis_class_diagram_generate_diagram : calls
+F_src_utils_repo_analysis_class_diagram_generate_diagram ..> F_src_utils_repo_analysis_class_diagram_make_id : calls
+F_src_utils_repo_analysis_class_diagram_generate_diagram ..> F_src_utils_repo_analysis_class_diagram_mermaid_label : calls
+F_src_utils_repo_analysis_class_diagram_get_module_path ..> F_src_utils_repo_analysis_class_diagram_get_project_root : calls
+F_src_utils_repo_analysis_class_diagram_resolve_dotted_symbol ..> F_src_utils_repo_analysis_class_diagram_resolve_module_attribute : calls
+F_src_utils_repo_analysis_dependency_diagram_generate_dependency_diagram ..> F_src_utils_repo_analysis_dependency_diagram_make_id : calls
+F_src_utils_repo_analysis_renderer_render_mermaid ..> F_src_utils_repo_analysis_renderer_find_mermaid_cli : calls

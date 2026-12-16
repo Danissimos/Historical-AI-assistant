@@ -1,0 +1,48 @@
+classDiagram
+direction LR
+
+class C_src_graph_age_repository_AgeRepository["AgeRepository"]
+    C_src_graph_age_repository_AgeRepository : +__init__()
+    C_src_graph_age_repository_AgeRepository : +save()
+    C_src_graph_age_repository_AgeRepository : +_prepare_age()
+class C_src_graph_graph_builder_GraphBuilder["GraphBuilder"]
+    C_src_graph_graph_builder_GraphBuilder : +_hash()
+    C_src_graph_graph_builder_GraphBuilder : +_normalize_url()
+    C_src_graph_graph_builder_GraphBuilder : +build()
+class C_src_graph_models_Edge["Edge"]
+    C_src_graph_models_Edge : +__hash__()
+class C_src_graph_models_Graph["Graph"]
+    C_src_graph_models_Graph : +add_vertex()
+    C_src_graph_models_Graph : +add_edge()
+    C_src_graph_models_Graph : +merge()
+    C_src_graph_models_Graph : +clear()
+    C_src_graph_models_Graph : +vertex_count()
+    C_src_graph_models_Graph : +edge_count()
+class C_src_graph_models_Vertex["Vertex"]
+    C_src_graph_models_Vertex : +__hash__()
+class F_src_graph_init_db_init_age["init_age()"] {
+    <<function>>
+}
+class F_src_graph_queries_cypher_value["cypher_value()"] {
+    <<function>>
+}
+class F_src_graph_queries_merge_edge["merge_edge()"] {
+    <<function>>
+}
+class F_src_graph_queries_merge_vertex["merge_vertex()"] {
+    <<function>>
+}
+class F_src_graph_queries_to_cypher_map["to_cypher_map()"] {
+    <<function>>
+}
+
+C_src_graph_age_repository_AgeRepository ..> F_src_graph_queries_merge_edge : calls
+C_src_graph_age_repository_AgeRepository ..> F_src_graph_queries_merge_vertex : calls
+C_src_graph_graph_builder_GraphBuilder ..> C_src_graph_models_Graph : add_edge(), add_vertex(), creates instance
+C_src_graph_models_Graph ..> C_src_graph_models_Edge : creates instance
+C_src_graph_models_Graph ..> C_src_graph_models_Vertex : creates instance
+F_src_graph_queries_merge_edge ..> F_src_graph_queries_cypher_value : calls
+F_src_graph_queries_merge_edge ..> F_src_graph_queries_to_cypher_map : calls
+F_src_graph_queries_merge_vertex ..> F_src_graph_queries_cypher_value : calls
+F_src_graph_queries_merge_vertex ..> F_src_graph_queries_to_cypher_map : calls
+F_src_graph_queries_to_cypher_map ..> F_src_graph_queries_cypher_value : calls

@@ -1,0 +1,296 @@
+classDiagram
+direction LR
+
+class C_src_api_main_ChatRequest["ChatRequest"]
+class C_src_api_main_ChatResponse["ChatResponse"]
+class C_src_api_main_RetrievalRequest["RetrievalRequest"]
+class C_src_api_main_RetrievalResponse["RetrievalResponse"]
+class C_src_data_processing_wikipedia_wiki_article_processing_Chunk["Chunk"]
+class C_src_data_processing_wikipedia_wiki_article_processing_ChunkMetadata["ChunkMetadata"]
+class C_src_data_processing_wikipedia_wiki_article_processing_WikipediaChunker["WikipediaChunker"]
+    C_src_data_processing_wikipedia_wiki_article_processing_WikipediaChunker : +__init__()
+    C_src_data_processing_wikipedia_wiki_article_processing_WikipediaChunker : +chunk()
+    C_src_data_processing_wikipedia_wiki_article_processing_WikipediaChunker : +_walk_section()
+    C_src_data_processing_wikipedia_wiki_article_processing_WikipediaChunker : +_add_text()
+    C_src_data_processing_wikipedia_wiki_article_processing_WikipediaChunker : +_flush()
+class C_src_data_processing_wikipedia_wiki_articles_saving_WikipediaStorage["WikipediaStorage"]
+    C_src_data_processing_wikipedia_wiki_articles_saving_WikipediaStorage : +__init__()
+    C_src_data_processing_wikipedia_wiki_articles_saving_WikipediaStorage : +save()
+    C_src_data_processing_wikipedia_wiki_articles_saving_WikipediaStorage : +_download_images()
+class C_src_data_processing_wikipedia_wiki_links_parser_WikiLinkCrawler["WikiLinkCrawler"]
+    C_src_data_processing_wikipedia_wiki_links_parser_WikiLinkCrawler : +__init__()
+    C_src_data_processing_wikipedia_wiki_links_parser_WikiLinkCrawler : +load_links()
+    C_src_data_processing_wikipedia_wiki_links_parser_WikiLinkCrawler : +append_links()
+    C_src_data_processing_wikipedia_wiki_links_parser_WikiLinkCrawler : +extract_links()
+    C_src_data_processing_wikipedia_wiki_links_parser_WikiLinkCrawler : +update_links()
+class C_src_data_processing_wikipedia_wiki_links_processing_Image["Image"]
+class C_src_data_processing_wikipedia_wiki_links_processing_ListBlock["ListBlock"]
+class C_src_data_processing_wikipedia_wiki_links_processing_Paragraph["Paragraph"]
+class C_src_data_processing_wikipedia_wiki_links_processing_Section["Section"]
+class C_src_data_processing_wikipedia_wiki_links_processing_Table["Table"]
+class C_src_data_processing_wikipedia_wiki_links_processing_WikiPage["WikiPage"]
+class C_src_data_processing_wikipedia_wiki_links_processing_WikipediaParser["WikipediaParser"]
+    C_src_data_processing_wikipedia_wiki_links_processing_WikipediaParser : +parse()
+    C_src_data_processing_wikipedia_wiki_links_processing_WikipediaParser : +_get_soup()
+    C_src_data_processing_wikipedia_wiki_links_processing_WikipediaParser : +_clean_html()
+    C_src_data_processing_wikipedia_wiki_links_processing_WikipediaParser : +_text()
+    C_src_data_processing_wikipedia_wiki_links_processing_WikipediaParser : +_parse_section()
+    C_src_data_processing_wikipedia_wiki_links_processing_WikipediaParser : +_parse_block()
+class C_src_embeddings_embedder_Embedder["Embedder"]
+    C_src_embeddings_embedder_Embedder : +__init__()
+    C_src_embeddings_embedder_Embedder : +embedding_dimension()
+    C_src_embeddings_embedder_Embedder : +embed()
+    C_src_embeddings_embedder_Embedder : +embed_batch()
+class C_src_embeddings_repository_EmbeddingsRepository["EmbeddingsRepository"]
+    C_src_embeddings_repository_EmbeddingsRepository : +__init__()
+    C_src_embeddings_repository_EmbeddingsRepository : +insert_embeddings()
+class C_src_graph_age_repository_AgeRepository["AgeRepository"]
+    C_src_graph_age_repository_AgeRepository : +__init__()
+    C_src_graph_age_repository_AgeRepository : +save()
+    C_src_graph_age_repository_AgeRepository : +_prepare_age()
+class C_src_graph_graph_builder_GraphBuilder["GraphBuilder"]
+    C_src_graph_graph_builder_GraphBuilder : +_hash()
+    C_src_graph_graph_builder_GraphBuilder : +_normalize_url()
+    C_src_graph_graph_builder_GraphBuilder : +build()
+class C_src_graph_models_Edge["Edge"]
+    C_src_graph_models_Edge : +__hash__()
+class C_src_graph_models_Graph["Graph"]
+    C_src_graph_models_Graph : +add_vertex()
+    C_src_graph_models_Graph : +add_edge()
+    C_src_graph_models_Graph : +merge()
+    C_src_graph_models_Graph : +clear()
+    C_src_graph_models_Graph : +vertex_count()
+    C_src_graph_models_Graph : +edge_count()
+class C_src_graph_models_Vertex["Vertex"]
+    C_src_graph_models_Vertex : +__hash__()
+class C_src_langchain_rag_chain_RAGChain["RAGChain"]
+    C_src_langchain_rag_chain_RAGChain : +__init__()
+    C_src_langchain_rag_chain_RAGChain : +invoke()
+class C_src_langchain_rag_service_RAGService["RAGService"]
+    C_src_langchain_rag_service_RAGService : +__init__()
+    C_src_langchain_rag_service_RAGService : +ask()
+    C_src_langchain_rag_service_RAGService : +retrieve_context()
+class C_src_pipelines_embeddings_pipeline_EmbeddingsPipeline["EmbeddingsPipeline"]
+    C_src_pipelines_embeddings_pipeline_EmbeddingsPipeline : +__init__()
+    C_src_pipelines_embeddings_pipeline_EmbeddingsPipeline : +run()
+class C_src_pipelines_hybrid_search_pipeline_HybridSearchRetriever["HybridSearchRetriever"]
+    C_src_pipelines_hybrid_search_pipeline_HybridSearchRetriever : +__init__()
+    C_src_pipelines_hybrid_search_pipeline_HybridSearchRetriever : +retrieve()
+class C_src_repositories_chunks_repository_ChunksRepository["ChunksRepository"]
+    C_src_repositories_chunks_repository_ChunksRepository : +__init__()
+    C_src_repositories_chunks_repository_ChunksRepository : +get_chunks()
+class C_src_retrieval_dense_retriever_RetrievalResult["RetrievalResult"]
+class C_src_retrieval_dense_retriever_VectorRetriever["VectorRetriever"]
+    C_src_retrieval_dense_retriever_VectorRetriever : +__init__()
+    C_src_retrieval_dense_retriever_VectorRetriever : +retrieve()
+class C_src_retrieval_hybrid_search_HybridResult["HybridResult"]
+class C_src_retrieval_hybrid_search_HybridRetriever["HybridRetriever"]
+    C_src_retrieval_hybrid_search_HybridRetriever : +__init__()
+    C_src_retrieval_hybrid_search_HybridRetriever : +retrieve()
+    C_src_retrieval_hybrid_search_HybridRetriever : +_rrf_score()
+class C_src_retrieval_hybrid_search_retrieval_RetrievalPipeline["RetrievalPipeline"]
+    C_src_retrieval_hybrid_search_retrieval_RetrievalPipeline : +__init__()
+    C_src_retrieval_hybrid_search_retrieval_RetrievalPipeline : +retrieve()
+class C_src_retrieval_hybrid_search_retrieval_RetrievedChunk["RetrievedChunk"]
+class C_src_retrieval_sparse_retriever_BM25Retriever["BM25Retriever"]
+    C_src_retrieval_sparse_retriever_BM25Retriever : +__init__()
+    C_src_retrieval_sparse_retriever_BM25Retriever : +fit()
+    C_src_retrieval_sparse_retriever_BM25Retriever : +retrieve()
+    C_src_retrieval_sparse_retriever_BM25Retriever : +_tokenize()
+class C_src_retrieval_sparse_retriever_RetrievalResult["RetrievalResult"]
+class C_src_utils_repo_analysis_analyzer_ClassInfo["ClassInfo"]
+class C_src_utils_repo_analysis_analyzer_ModuleInfo["ModuleInfo"]
+class C_src_utils_repo_analysis_analyzer_PythonAnalyzer["PythonAnalyzer"]
+    C_src_utils_repo_analysis_analyzer_PythonAnalyzer : +__init__()
+    C_src_utils_repo_analysis_analyzer_PythonAnalyzer : +resolve_imports()
+    C_src_utils_repo_analysis_analyzer_PythonAnalyzer : +analyze()
+class C_src_utils_repo_analysis_class_diagram_ClassRecord["ClassRecord"]
+    C_src_utils_repo_analysis_class_diagram_ClassRecord : +key()
+    C_src_utils_repo_analysis_class_diagram_ClassRecord : +subsystem()
+class C_src_utils_repo_analysis_class_diagram_FunctionRecord["FunctionRecord"]
+    C_src_utils_repo_analysis_class_diagram_FunctionRecord : +key()
+    C_src_utils_repo_analysis_class_diagram_FunctionRecord : +subsystem()
+class C_src_utils_repo_analysis_class_diagram_ImportInfo["ImportInfo"]
+class F_src_api_main_chat["chat()"] {
+    <<function>>
+}
+class F_src_api_main_debug_retrieve["debug_retrieve()"] {
+    <<function>>
+}
+class F_src_graph_init_db_init_age["init_age()"] {
+    <<function>>
+}
+class F_src_graph_queries_cypher_value["cypher_value()"] {
+    <<function>>
+}
+class F_src_graph_queries_merge_edge["merge_edge()"] {
+    <<function>>
+}
+class F_src_graph_queries_merge_vertex["merge_vertex()"] {
+    <<function>>
+}
+class F_src_graph_queries_to_cypher_map["to_cypher_map()"] {
+    <<function>>
+}
+class F_src_pipelines_load_embeddings_from_file_get_engine["get_engine()"] {
+    <<function>>
+}
+class F_src_pipelines_load_embeddings_from_file_main["main()"] {
+    <<function>>
+}
+class F_src_pipelines_wiki_links_processing_pipeline_parse_with_retry["parse_with_retry()"] {
+    <<function>>
+}
+class F_src_pipelines_wiki_links_processing_pipeline_process_url["process_url()"] {
+    <<function>>
+}
+class F_src_utils_db_get_engine["get_engine()"] {
+    <<function>>
+}
+class F_src_utils_db_register_pgvector["register_pgvector()"] {
+    <<function>>
+}
+class F_src_utils_prompt_loader_load_prompt["load_prompt()"] {
+    <<function>>
+}
+class F_src_utils_repo_analysis_class_diagram_annotation_name["annotation_name()"] {
+    <<function>>
+}
+class F_src_utils_repo_analysis_class_diagram_collect_imports["collect_imports()"] {
+    <<function>>
+}
+class F_src_utils_repo_analysis_class_diagram_collect_module_trees["collect_module_trees()"] {
+    <<function>>
+}
+class F_src_utils_repo_analysis_class_diagram_collect_records["collect_records()"] {
+    <<function>>
+}
+class F_src_utils_repo_analysis_class_diagram_collect_relationships["collect_relationships()"] {
+    <<function>>
+}
+class F_src_utils_repo_analysis_class_diagram_collect_scope_calls["collect_scope_calls()"] {
+    <<function>>
+}
+class F_src_utils_repo_analysis_class_diagram_collect_self_attributes["collect_self_attributes()"] {
+    <<function>>
+}
+class F_src_utils_repo_analysis_class_diagram_generate_class_diagrams["generate_class_diagrams()"] {
+    <<function>>
+}
+class F_src_utils_repo_analysis_class_diagram_generate_diagram["generate_diagram()"] {
+    <<function>>
+}
+class F_src_utils_repo_analysis_class_diagram_get_module_path["get_module_path()"] {
+    <<function>>
+}
+class F_src_utils_repo_analysis_class_diagram_get_project_root["get_project_root()"] {
+    <<function>>
+}
+class F_src_utils_repo_analysis_class_diagram_get_subsystem["get_subsystem()"] {
+    <<function>>
+}
+class F_src_utils_repo_analysis_class_diagram_make_id["make_id()"] {
+    <<function>>
+}
+class F_src_utils_repo_analysis_class_diagram_mermaid_label["mermaid_label()"] {
+    <<function>>
+}
+class F_src_utils_repo_analysis_class_diagram_resolve_dotted_symbol["resolve_dotted_symbol()"] {
+    <<function>>
+}
+class F_src_utils_repo_analysis_class_diagram_resolve_module_attribute["resolve_module_attribute()"] {
+    <<function>>
+}
+class F_src_utils_repo_analysis_class_diagram_resolve_relative_module["resolve_relative_module()"] {
+    <<function>>
+}
+class F_src_utils_repo_analysis_class_diagram_resolve_type_name["resolve_type_name()"] {
+    <<function>>
+}
+class F_src_utils_repo_analysis_dependency_diagram_generate_dependency_diagram["generate_dependency_diagram()"] {
+    <<function>>
+}
+class F_src_utils_repo_analysis_dependency_diagram_make_id["make_id()"] {
+    <<function>>
+}
+class F_src_utils_repo_analysis_renderer_find_mermaid_cli["find_mermaid_cli()"] {
+    <<function>>
+}
+class F_src_utils_repo_analysis_renderer_render_mermaid["render_mermaid()"] {
+    <<function>>
+}
+
+C_src_data_processing_wikipedia_wiki_article_processing_WikipediaChunker ..> C_src_data_processing_wikipedia_wiki_article_processing_Chunk : creates instance
+C_src_data_processing_wikipedia_wiki_article_processing_WikipediaChunker ..> C_src_data_processing_wikipedia_wiki_article_processing_ChunkMetadata : creates instance
+C_src_data_processing_wikipedia_wiki_links_processing_WikipediaParser ..> C_src_data_processing_wikipedia_wiki_links_processing_Image : creates instance
+C_src_data_processing_wikipedia_wiki_links_processing_WikipediaParser ..> C_src_data_processing_wikipedia_wiki_links_processing_ListBlock : creates instance
+C_src_data_processing_wikipedia_wiki_links_processing_WikipediaParser ..> C_src_data_processing_wikipedia_wiki_links_processing_Paragraph : creates instance
+C_src_data_processing_wikipedia_wiki_links_processing_WikipediaParser ..> C_src_data_processing_wikipedia_wiki_links_processing_Section : creates instance
+C_src_data_processing_wikipedia_wiki_links_processing_WikipediaParser ..> C_src_data_processing_wikipedia_wiki_links_processing_Table : creates instance
+C_src_data_processing_wikipedia_wiki_links_processing_WikipediaParser ..> C_src_data_processing_wikipedia_wiki_links_processing_WikiPage : creates instance
+C_src_embeddings_repository_EmbeddingsRepository ..> F_src_utils_db_get_engine : calls
+C_src_graph_age_repository_AgeRepository ..> F_src_graph_queries_merge_edge : calls
+C_src_graph_age_repository_AgeRepository ..> F_src_graph_queries_merge_vertex : calls
+C_src_graph_graph_builder_GraphBuilder ..> C_src_graph_models_Graph : add_edge(), add_vertex(), creates instance
+C_src_graph_models_Graph ..> C_src_graph_models_Edge : creates instance
+C_src_graph_models_Graph ..> C_src_graph_models_Vertex : creates instance
+C_src_langchain_rag_chain_RAGChain ..> C_src_pipelines_hybrid_search_pipeline_HybridSearchRetriever : creates instance, retrieve()
+C_src_langchain_rag_chain_RAGChain ..> F_src_utils_prompt_loader_load_prompt : calls
+C_src_langchain_rag_service_RAGService ..> C_src_langchain_rag_chain_RAGChain : creates instance, invoke()
+C_src_pipelines_embeddings_pipeline_EmbeddingsPipeline ..> C_src_embeddings_embedder_Embedder : creates instance, embed_batch()
+C_src_pipelines_embeddings_pipeline_EmbeddingsPipeline ..> C_src_embeddings_repository_EmbeddingsRepository : creates instance, insert_embeddings()
+C_src_pipelines_embeddings_pipeline_EmbeddingsPipeline ..> C_src_repositories_chunks_repository_ChunksRepository : creates instance, get_chunks()
+C_src_pipelines_hybrid_search_pipeline_HybridSearchRetriever ..> C_src_retrieval_dense_retriever_VectorRetriever : creates instance
+C_src_pipelines_hybrid_search_pipeline_HybridSearchRetriever ..> C_src_retrieval_hybrid_search_HybridRetriever : creates instance
+C_src_pipelines_hybrid_search_pipeline_HybridSearchRetriever ..> C_src_retrieval_hybrid_search_retrieval_RetrievalPipeline : creates instance, retrieve()
+C_src_pipelines_hybrid_search_pipeline_HybridSearchRetriever ..> C_src_retrieval_sparse_retriever_BM25Retriever : creates instance, fit()
+C_src_pipelines_hybrid_search_pipeline_HybridSearchRetriever ..> F_src_utils_db_get_engine : calls
+C_src_pipelines_hybrid_search_pipeline_HybridSearchRetriever ..> F_src_utils_db_register_pgvector : calls
+C_src_repositories_chunks_repository_ChunksRepository ..> F_src_utils_db_get_engine : calls
+C_src_retrieval_dense_retriever_VectorRetriever ..> C_src_retrieval_dense_retriever_RetrievalResult : creates instance
+C_src_retrieval_hybrid_search_HybridRetriever ..> C_src_retrieval_hybrid_search_HybridResult : creates instance
+C_src_retrieval_hybrid_search_retrieval_RetrievalPipeline ..> C_src_retrieval_hybrid_search_retrieval_RetrievedChunk : creates instance
+C_src_retrieval_sparse_retriever_BM25Retriever ..> C_src_retrieval_sparse_retriever_RetrievalResult : creates instance
+C_src_utils_repo_analysis_analyzer_PythonAnalyzer ..> C_src_utils_repo_analysis_analyzer_ClassInfo : creates instance
+C_src_utils_repo_analysis_analyzer_PythonAnalyzer ..> C_src_utils_repo_analysis_analyzer_ModuleInfo : creates instance
+C_src_utils_repo_analysis_class_diagram_ClassRecord ..> F_src_utils_repo_analysis_class_diagram_get_subsystem : calls
+C_src_utils_repo_analysis_class_diagram_FunctionRecord ..> F_src_utils_repo_analysis_class_diagram_get_subsystem : calls
+F_src_api_main_chat ..> C_src_api_main_ChatResponse : creates instance
+F_src_api_main_debug_retrieve ..> C_src_api_main_RetrievalResponse : creates instance
+F_src_graph_init_db_init_age ..> F_src_utils_db_get_engine : calls
+F_src_graph_queries_merge_edge ..> F_src_graph_queries_cypher_value : calls
+F_src_graph_queries_merge_edge ..> F_src_graph_queries_to_cypher_map : calls
+F_src_graph_queries_merge_vertex ..> F_src_graph_queries_cypher_value : calls
+F_src_graph_queries_merge_vertex ..> F_src_graph_queries_to_cypher_map : calls
+F_src_graph_queries_to_cypher_map ..> F_src_graph_queries_cypher_value : calls
+F_src_pipelines_load_embeddings_from_file_main ..> F_src_pipelines_load_embeddings_from_file_get_engine : calls
+F_src_pipelines_wiki_links_processing_pipeline_process_url ..> C_src_data_processing_wikipedia_wiki_article_processing_WikipediaChunker : chunk(), creates instance
+F_src_pipelines_wiki_links_processing_pipeline_process_url ..> C_src_data_processing_wikipedia_wiki_articles_saving_WikipediaStorage : creates instance, save()
+F_src_pipelines_wiki_links_processing_pipeline_process_url ..> C_src_data_processing_wikipedia_wiki_links_processing_WikipediaParser : creates instance
+F_src_pipelines_wiki_links_processing_pipeline_process_url ..> C_src_graph_age_repository_AgeRepository : creates instance, save()
+F_src_pipelines_wiki_links_processing_pipeline_process_url ..> C_src_graph_graph_builder_GraphBuilder : build(), creates instance
+F_src_pipelines_wiki_links_processing_pipeline_process_url ..> F_src_pipelines_wiki_links_processing_pipeline_parse_with_retry : calls
+F_src_utils_repo_analysis_class_diagram_collect_imports ..> C_src_utils_repo_analysis_class_diagram_ImportInfo : creates instance
+F_src_utils_repo_analysis_class_diagram_collect_imports ..> F_src_utils_repo_analysis_class_diagram_resolve_relative_module : calls
+F_src_utils_repo_analysis_class_diagram_collect_module_trees ..> F_src_utils_repo_analysis_class_diagram_get_module_path : calls
+F_src_utils_repo_analysis_class_diagram_collect_records ..> C_src_utils_repo_analysis_class_diagram_ClassRecord : creates instance
+F_src_utils_repo_analysis_class_diagram_collect_records ..> C_src_utils_repo_analysis_class_diagram_FunctionRecord : creates instance
+F_src_utils_repo_analysis_class_diagram_collect_relationships ..> F_src_utils_repo_analysis_class_diagram_collect_scope_calls : calls
+F_src_utils_repo_analysis_class_diagram_collect_relationships ..> F_src_utils_repo_analysis_class_diagram_collect_self_attributes : calls
+F_src_utils_repo_analysis_class_diagram_collect_scope_calls ..> F_src_utils_repo_analysis_class_diagram_annotation_name : calls
+F_src_utils_repo_analysis_class_diagram_collect_scope_calls ..> F_src_utils_repo_analysis_class_diagram_resolve_dotted_symbol : calls
+F_src_utils_repo_analysis_class_diagram_collect_scope_calls ..> F_src_utils_repo_analysis_class_diagram_resolve_type_name : calls
+F_src_utils_repo_analysis_class_diagram_collect_self_attributes ..> F_src_utils_repo_analysis_class_diagram_annotation_name : calls
+F_src_utils_repo_analysis_class_diagram_collect_self_attributes ..> F_src_utils_repo_analysis_class_diagram_resolve_dotted_symbol : calls
+F_src_utils_repo_analysis_class_diagram_collect_self_attributes ..> F_src_utils_repo_analysis_class_diagram_resolve_type_name : calls
+F_src_utils_repo_analysis_class_diagram_generate_class_diagrams ..> F_src_utils_repo_analysis_class_diagram_collect_imports : calls
+F_src_utils_repo_analysis_class_diagram_generate_class_diagrams ..> F_src_utils_repo_analysis_class_diagram_collect_module_trees : calls
+F_src_utils_repo_analysis_class_diagram_generate_class_diagrams ..> F_src_utils_repo_analysis_class_diagram_collect_records : calls
+F_src_utils_repo_analysis_class_diagram_generate_class_diagrams ..> F_src_utils_repo_analysis_class_diagram_collect_relationships : calls
+F_src_utils_repo_analysis_class_diagram_generate_class_diagrams ..> F_src_utils_repo_analysis_class_diagram_generate_diagram : calls
+F_src_utils_repo_analysis_class_diagram_generate_diagram ..> F_src_utils_repo_analysis_class_diagram_make_id : calls
+F_src_utils_repo_analysis_class_diagram_generate_diagram ..> F_src_utils_repo_analysis_class_diagram_mermaid_label : calls
+F_src_utils_repo_analysis_class_diagram_get_module_path ..> F_src_utils_repo_analysis_class_diagram_get_project_root : calls
+F_src_utils_repo_analysis_class_diagram_resolve_dotted_symbol ..> F_src_utils_repo_analysis_class_diagram_resolve_module_attribute : calls
+F_src_utils_repo_analysis_dependency_diagram_generate_dependency_diagram ..> F_src_utils_repo_analysis_dependency_diagram_make_id : calls
+F_src_utils_repo_analysis_renderer_render_mermaid ..> F_src_utils_repo_analysis_renderer_find_mermaid_cli : calls

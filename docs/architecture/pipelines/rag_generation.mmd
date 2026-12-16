@@ -1,0 +1,11 @@
+flowchart TD
+    %% RAG Generation Pipeline
+    user["User Question"]
+    retrieval["Hybrid Search"]
+    context["Retrieved Context"]
+    llm["Qwen3 LLM"]
+    answer["Final Answer"]
+    user --> retrieval
+    retrieval --> context
+    context --> llm
+    llm --> answer

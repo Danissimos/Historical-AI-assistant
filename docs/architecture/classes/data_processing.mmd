@@ -1,0 +1,43 @@
+classDiagram
+direction LR
+
+class C_src_data_processing_wikipedia_wiki_article_processing_Chunk["Chunk"]
+class C_src_data_processing_wikipedia_wiki_article_processing_ChunkMetadata["ChunkMetadata"]
+class C_src_data_processing_wikipedia_wiki_article_processing_WikipediaChunker["WikipediaChunker"]
+    C_src_data_processing_wikipedia_wiki_article_processing_WikipediaChunker : +__init__()
+    C_src_data_processing_wikipedia_wiki_article_processing_WikipediaChunker : +chunk()
+    C_src_data_processing_wikipedia_wiki_article_processing_WikipediaChunker : +_walk_section()
+    C_src_data_processing_wikipedia_wiki_article_processing_WikipediaChunker : +_add_text()
+    C_src_data_processing_wikipedia_wiki_article_processing_WikipediaChunker : +_flush()
+class C_src_data_processing_wikipedia_wiki_articles_saving_WikipediaStorage["WikipediaStorage"]
+    C_src_data_processing_wikipedia_wiki_articles_saving_WikipediaStorage : +__init__()
+    C_src_data_processing_wikipedia_wiki_articles_saving_WikipediaStorage : +save()
+    C_src_data_processing_wikipedia_wiki_articles_saving_WikipediaStorage : +_download_images()
+class C_src_data_processing_wikipedia_wiki_links_parser_WikiLinkCrawler["WikiLinkCrawler"]
+    C_src_data_processing_wikipedia_wiki_links_parser_WikiLinkCrawler : +__init__()
+    C_src_data_processing_wikipedia_wiki_links_parser_WikiLinkCrawler : +load_links()
+    C_src_data_processing_wikipedia_wiki_links_parser_WikiLinkCrawler : +append_links()
+    C_src_data_processing_wikipedia_wiki_links_parser_WikiLinkCrawler : +extract_links()
+    C_src_data_processing_wikipedia_wiki_links_parser_WikiLinkCrawler : +update_links()
+class C_src_data_processing_wikipedia_wiki_links_processing_Image["Image"]
+class C_src_data_processing_wikipedia_wiki_links_processing_ListBlock["ListBlock"]
+class C_src_data_processing_wikipedia_wiki_links_processing_Paragraph["Paragraph"]
+class C_src_data_processing_wikipedia_wiki_links_processing_Section["Section"]
+class C_src_data_processing_wikipedia_wiki_links_processing_Table["Table"]
+class C_src_data_processing_wikipedia_wiki_links_processing_WikiPage["WikiPage"]
+class C_src_data_processing_wikipedia_wiki_links_processing_WikipediaParser["WikipediaParser"]
+    C_src_data_processing_wikipedia_wiki_links_processing_WikipediaParser : +parse()
+    C_src_data_processing_wikipedia_wiki_links_processing_WikipediaParser : +_get_soup()
+    C_src_data_processing_wikipedia_wiki_links_processing_WikipediaParser : +_clean_html()
+    C_src_data_processing_wikipedia_wiki_links_processing_WikipediaParser : +_text()
+    C_src_data_processing_wikipedia_wiki_links_processing_WikipediaParser : +_parse_section()
+    C_src_data_processing_wikipedia_wiki_links_processing_WikipediaParser : +_parse_block()
+
+C_src_data_processing_wikipedia_wiki_article_processing_WikipediaChunker ..> C_src_data_processing_wikipedia_wiki_article_processing_Chunk : creates instance
+C_src_data_processing_wikipedia_wiki_article_processing_WikipediaChunker ..> C_src_data_processing_wikipedia_wiki_article_processing_ChunkMetadata : creates instance
+C_src_data_processing_wikipedia_wiki_links_processing_WikipediaParser ..> C_src_data_processing_wikipedia_wiki_links_processing_Image : creates instance
+C_src_data_processing_wikipedia_wiki_links_processing_WikipediaParser ..> C_src_data_processing_wikipedia_wiki_links_processing_ListBlock : creates instance
+C_src_data_processing_wikipedia_wiki_links_processing_WikipediaParser ..> C_src_data_processing_wikipedia_wiki_links_processing_Paragraph : creates instance
+C_src_data_processing_wikipedia_wiki_links_processing_WikipediaParser ..> C_src_data_processing_wikipedia_wiki_links_processing_Section : creates instance
+C_src_data_processing_wikipedia_wiki_links_processing_WikipediaParser ..> C_src_data_processing_wikipedia_wiki_links_processing_Table : creates instance
+C_src_data_processing_wikipedia_wiki_links_processing_WikipediaParser ..> C_src_data_processing_wikipedia_wiki_links_processing_WikiPage : creates instance
