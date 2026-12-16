@@ -1,0 +1,43 @@
+services:
+  age:
+    image: apache/age:release_PG17_1.6.0
+    container_name: age17
+    ports:
+      - "5433:5432"
+    env_file:
+      - ./env/graph_db.env
+    volumes:
+      - age_data:/var/lib/postgresql/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d knowledge_graph_ai_assistant"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 10s
+
+  vector:
+    image: pgvector/pgvector:0.8.6-pg17
+    container_name: vector17
+    ports:
+      - "5434:5432"
+    env_file:
+      - ./env/vector_db.env
+    volumes:
+      - vector_data:/var/lib/postgresql/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d knowledge_graph_ai_assistant"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 10s
+
+volumes:
+  age_data:
+    external: true
+    name: 580e9bac8d7f53412e48fbe0e0d02ff8ec3a569625a9ebb7b9433c3a580fa862
+
+  vector_data:
+    external: true
+    name: 8d715b3997fa8f12add013564352718e49e9038b6f9724d104a59e2e666e5108
